@@ -49,3 +49,10 @@ docker run --rm --name osrr_ricmonk -e DEMO_OUT=/out -v $PWD/out:/out osrr/dfki-
 3. TVLQR on the new trajectories;
 4. hardware logs in `results/` (tracking RMSE, mechanical energy, CoT vs paper Table III).
 Prints `[demo] RESULT: PASS|FAIL` (PASS = all 4 trajopts solve and TVLQR brings the gripper within 3 cm of the planned catch point on the bundled trajectories). CPU only.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/dfki-ric-underactuated-lab__ricmonk:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/dfki-ric-underactuated-lab__ricmonk:demo osrr/dfki-ric-underactuated-lab__ricmonk:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).

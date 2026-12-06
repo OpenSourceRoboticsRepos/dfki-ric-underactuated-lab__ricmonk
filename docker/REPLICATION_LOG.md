@@ -102,7 +102,8 @@ Comparison:
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2024/repos/dfki-ric-underactuated-lab__ricmonk
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/dfki-ric-underactuated-lab__ricmonk.git
+cd dfki-ric-underactuated-lab__ricmonk
 docker build --progress=plain -t osrr/dfki-ric-underactuated-lab__ricmonk:demo .
 docker run --rm --name osrr_ricmonk osrr/dfki-ric-underactuated-lab__ricmonk:demo
 # keep CSV/PDF outputs: -e DEMO_OUT=/out -v $PWD/out:/out ; only some stages: -e DEMO_STAGES=1,4 ; skip cold start: -e DEMO_COLD=0

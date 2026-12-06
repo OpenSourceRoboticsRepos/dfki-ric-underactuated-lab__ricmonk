@@ -4,13 +4,13 @@ year: 2024
 repo: dfki-ric-underactuated-lab__ricmonk
 url: https://github.com/dfki-ric-underactuated-lab/ricmonk
 commit: ca7aff5
-paper: Ricmonk: A Three-Link Brachiation Robot with Passive Grippers for Energy-Efficient Brachiation
+paper: "Ricmonk: A Three-Link Brachiation Robot with Passive Grippers for Energy-Efficient Brachiation"
 languages: Python (Drake), Jupyter notebook
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/demo/run_demo.sh, docker/demo/run_demo.py, docker/demo/trajopt_cold.py
 base_image: python:3.10-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: bundled (URDF, optimised trajectories, Sep-2023 closed-loop sims, recorded hardware runs in results/)
 demo: runs the unmodified simulateTrajOpt.py (Drake DirectCollocation+SNOPT) and trajStabilization.py (TVLQR and PID in Drake sim) for ZB/ZF/BF/FB through stdin, plus a cold-start trajopt and an analysis of the hardware logs (energy, CoT vs Table III)
 run_command: docker build --progress=plain -t osrr/dfki-ric-underactuated-lab__ricmonk:demo . && docker run --rm --name osrr_ricmonk osrr/dfki-ric-underactuated-lab__ricmonk:demo
@@ -20,7 +20,7 @@ fixes: Debian 13 base (glibc 2.41) refuses Drake 1.21's exec-stack libmosek -> b
 image_size: 783 MB
 build_minutes: 3
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
